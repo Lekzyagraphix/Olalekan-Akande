@@ -21,6 +21,7 @@ import { Reveal } from '../components/Reveal';
 import { CmsImage } from '../components/CmsImage';
 import { ServiceCard } from '../components/ServiceCard';
 import { ProjectCard } from '../components/ProjectCard';
+import { PinterestShowcaseSlider } from '../components/PinterestShowcaseSlider';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 import { FaqAccordion } from '../components/FaqAccordion';
 
@@ -651,6 +652,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Pinterest Graphic Designs Slideshow */}
+      <PinterestShowcaseSlider pinterestUrl={settings.pinterestUrl} surface="light" />
 
       {/* Section 5: Why Work With Me */}
       <section className="bg-[#111111] text-white border-b border-white/10">

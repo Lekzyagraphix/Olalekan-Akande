@@ -284,12 +284,13 @@ export function AdminSettingsTab({ onNotify }: AdminSettingsTabProps) {
           </div>
           <div>
             <label className="block text-xs font-semibold uppercase tracking-[0.12em] mb-2">
-              Pinterest URL
+              Pinterest URL (Powers Live Design Slider)
             </label>
             <input
               type="url"
               value={form.pinterestUrl}
               onChange={(e) => setForm({ ...form, pinterestUrl: e.target.value })}
+              placeholder="https://www.pinterest.com/Lekzy_a_graphics/"
               className="w-full px-3.5 py-2.5 bg-[#F4F4F4] border border-black/10 text-sm"
             />
           </div>

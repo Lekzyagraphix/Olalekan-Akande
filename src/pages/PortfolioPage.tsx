@@ -8,6 +8,7 @@ import type { ProjectFilterCategory } from '../types/cms';
 import { CmsImage } from '../components/CmsImage';
 import { PageHeading } from '../components/PageHeading';
 import { ProjectCard } from '../components/ProjectCard';
+import { PinterestShowcaseSlider } from '../components/PinterestShowcaseSlider';
 
 const FILTER_OPTIONS: Array<{ value: 'ALL' | ProjectFilterCategory; label: string }> = [
   { value: 'ALL', label: 'All Projects' },
@@ -29,7 +30,7 @@ function cleanHost(url?: string): string {
 
 export function PortfolioPage() {
   usePageSeo('portfolio');
-  const { publishedProjects } = useCms();
+  const { publishedProjects, settings } = useCms();
   const [activeFilter, setActiveFilter] = useState<'ALL' | ProjectFilterCategory>('ALL');
 
   const filteredProjects = useMemo(() => {
@@ -211,6 +212,8 @@ export function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      <PinterestShowcaseSlider pinterestUrl={settings.pinterestUrl} surface="white" />
 
       <section className="bg-[#111111] text-white">
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
