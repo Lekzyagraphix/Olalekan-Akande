@@ -12,6 +12,7 @@ import {
 import { usePinterestFeed } from '../lib/pinterestFeed';
 import type { PinterestPin } from '../types/pinterest';
 import { Reveal } from './Reveal';
+import { SelectionHandles } from './StudioArtboard';
 
 interface PinterestShowcaseSliderProps {
   pinterestUrl?: string;
@@ -91,6 +92,7 @@ export function PinterestShowcaseSlider({
   const [isHovered, setIsHovered] = useState(false);
   const [lightboxPinIndex, setLightboxPinIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const pointerDragged = useRef(false);
 
   useEffect(() => {
     const updateBreakpoint = () => {
@@ -192,7 +194,7 @@ export function PinterestShowcaseSlider({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous Pinterest slide"
-                className="w-11 h-11 border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
+                className="w-11 h-11 rounded-full border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -200,7 +202,7 @@ export function PinterestShowcaseSlider({
                 type="button"
                 onClick={goNext}
                 aria-label="Next Pinterest slide"
-                className="w-11 h-11 border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
+                className="w-11 h-11 rounded-full border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -208,7 +210,7 @@ export function PinterestShowcaseSlider({
                 type="button"
                 onClick={() => setIsPlaying((prev) => !prev)}
                 aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
-                className="h-11 px-4 border border-black/15 bg-white text-[#111111] text-xs font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-2 hover:border-[#111111] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
+                className="h-11 px-4 rounded-full border border-black/15 bg-white text-[#111111] text-xs font-semibold tracking-[0.12em] uppercase inline-flex items-center gap-2 hover:border-[#111111] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{isPlaying ? 'Pause' : 'Play'}</span>
@@ -219,7 +221,7 @@ export function PinterestShowcaseSlider({
                 disabled={syncing}
                 aria-label="Refresh Pinterest feed"
                 title="Sync latest pins from Pinterest"
-                className="w-11 h-11 border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:border-[#E31B23] hover:text-[#E31B23] disabled:opacity-50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
+                className="w-11 h-11 rounded-full border border-black/15 bg-white text-[#111111] flex items-center justify-center hover:border-[#E31B23] hover:text-[#E31B23] disabled:opacity-50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
               >
                 <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
               </button>
@@ -227,7 +229,7 @@ export function PinterestShowcaseSlider({
                 href={targetUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-11 px-5 bg-[#E31B23] text-white text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-2 hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
+                className="h-11 px-5 rounded-full bg-[#E31B23] text-white text-xs font-semibold tracking-[0.14em] uppercase inline-flex items-center gap-2 hover:bg-[#111111] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>View Pinterest</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -239,23 +241,33 @@ export function PinterestShowcaseSlider({
         {/* Horizontal Slideshow Viewport */}
         <div
           onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onTouchStart={(e) => {
-            touchStartX.current = e.touches[0]?.clientX ?? null;
+          onMouseLeave={() => {
+            setIsHovered(false);
+            touchStartX.current = null;
           }}
-          onTouchEnd={(e) => {
+          onPointerDown={(e) => {
+            touchStartX.current = e.clientX;
+            pointerDragged.current = false;
+          }}
+          onPointerMove={(e) => {
             if (touchStartX.current === null) return;
-            const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+            if (Math.abs(e.clientX - touchStartX.current) > 8) {
+              pointerDragged.current = true;
+            }
+          }}
+          onPointerUp={(e) => {
+            if (touchStartX.current === null) return;
+            const delta = e.clientX - touchStartX.current;
             touchStartX.current = null;
             if (Math.abs(delta) > 40) {
               if (delta < 0) goNext();
               else goPrev();
             }
           }}
-          className="relative"
+          className="relative select-none"
         >
-          <div className="overflow-hidden">
-            <div className="-mx-3 overflow-hidden">
+          <div className="overflow-hidden py-1.5">
+            <div className="-mx-3 overflow-hidden py-1">
               <div
                 className="flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
                 style={{
@@ -269,11 +281,14 @@ export function PinterestShowcaseSlider({
                     style={{ width: `${100 / slidesPerView}%` }}
                   >
                     <article
-                      className={`group h-full ${cardBg} border border-black/10 hover:border-[#E31B23] transition-colors flex flex-col`}
+                      className={`group relative h-full ${cardBg} border border-black/10 hover:border-[#E31B23] transition-colors flex flex-col`}
                     >
+                      <SelectionHandles tone="red" />
                       <button
                         type="button"
-                        onClick={() => setLightboxPinIndex(idx)}
+                        onClick={() => {
+                          if (!pointerDragged.current) setLightboxPinIndex(idx);
+                        }}
                         className="relative aspect-[3/4] w-full overflow-hidden bg-[#111111] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31B23]"
                       >
                         <PinImageFrame

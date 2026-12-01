@@ -4,6 +4,8 @@ import { useCms } from '../context/CmsContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { PageHeading } from '../components/PageHeading';
 import { ProjectInquiryForm } from '../components/ProjectInquiryForm';
+import { FaqAccordion } from '../components/FaqAccordion';
+import { Reveal } from '../components/Reveal';
 
 export function ContactPage() {
   usePageSeo('contact');
@@ -146,6 +148,30 @@ export function ContactPage() {
                 </h2>
               </div>
               <ProjectInquiryForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="bg-white border-b border-black/10">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E31B23] mb-3">
+                  Questions
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-[#111111]">
+                  FREQUENTLY ASKED QUESTIONS.
+                </h2>
+                <p className="mt-4 text-sm md:text-base text-[#555555] leading-relaxed">
+                  Clear answers regarding availability, project scope, and how collaborations work.
+                </p>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-8">
+              <FaqAccordion />
             </div>
           </div>
         </div>

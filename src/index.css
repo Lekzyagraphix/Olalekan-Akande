@@ -42,24 +42,86 @@
   }
 }
 
+/* Architectural Studio Dot & Hairline Grids */
+.studio-dot-grid {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.studio-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 /* Subtle editorial marquee */
 @keyframes lekzy-marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: lekzy-marquee 34s linear infinite;
+  animation: lekzy-marquee 30s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Studio continuous stamp & float animations (compositor-only) */
+@keyframes lekzy-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: lekzy-spin-slow 24s linear infinite;
+  will-change: transform;
+}
+
+@keyframes lekzy-float-y {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: lekzy-float-y 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delayed {
+  animation: lekzy-float-y 6.4s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+@keyframes lekzy-portrait-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.012);
+  }
+}
+
+.animate-portrait-breathe {
+  animation: lekzy-portrait-breathe 5.8s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Clean underline animation */
@@ -84,4 +146,14 @@
 .nav-link-underline[data-active='true']::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Hide scrollbars cleanly for kinetic horizontal sliders */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

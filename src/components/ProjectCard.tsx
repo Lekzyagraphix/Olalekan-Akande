@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import type { Project } from '../types/cms';
 import { CmsImage } from './CmsImage';
+import { SelectionHandles } from './StudioArtboard';
 
 interface ProjectCardProps {
   project: Project;
@@ -38,7 +39,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const liveMeta = formatLiveLabel(project.liveUrl);
 
   return (
-    <article className="group border border-black/10 bg-white flex flex-col">
+    <article className="group relative border border-black/10 hover:border-[#E31B23] bg-white flex flex-col transition-colors duration-200">
+      <SelectionHandles tone="red" />
       <Link
         to={`/portfolio/${project.slug}`}
         className="block relative aspect-[16/11] bg-[#111111] overflow-hidden border-b border-black/10"
